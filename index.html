@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risco 360 - Playlist TV</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Custom Core Design System -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- TV Style -->
+  <link rel="stylesheet" href="css/tv.css">
+</head>
+<body>
+
+  <!-- TV Wrapper (handles background if in vertical layout simulation) -->
+  <div class="tv-vertical-wrapper" id="tvWrapper">
+    
+    <div class="tv-container" id="tvContainer">
+      <!-- Layout Mode Badge -->
+      <div class="tv-layout-badge" id="layoutBadge">Modo TV: Horizontal</div>
+      
+      <!-- Video indicator progress bar -->
+      <div class="tv-video-indicator" id="videoIndicator"></div>
+
+      <!-- Playlist Viewport -->
+      <div class="tv-playlist-viewport" id="playlistViewport">
+        <!-- Slides will be loaded dynamically from JS -->
+        <div class="tv-slide active">
+          <div class="text-center text-white py-5">
+            <i class="fas fa-spinner fa-spin fa-3x mb-3 text-primary-blue"></i>
+            <h3>Carregando Playlist Risco 360...</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic QR Code Card -->
+      <div class="qr-floating-card qr-pos-bottom-right" id="qrFloatingCard">
+        <div class="qr-text-top" id="qrTextTop">GANHE BRINDES EXCLUSIVOS</div>
+        
+        <div class="position-relative d-flex justify-content-center align-items-center">
+          <img src="" alt="QR Code" class="qr-image" id="qrCodeImg" width="160" height="160">
+          <div class="qr-logo-overlay" id="qrLogoOverlay" style="display: none;">
+            <i class="fas fa-shield-alt text-primary-blue" style="font-size: 20px;"></i>
+          </div>
+        </div>
+        
+        <div class="qr-text-bottom-container" id="qrTextBottom">
+          <div class="qr-text-bottom-line highlight">Escaneie o QR Code</div>
+          <div class="qr-text-bottom-line">Cadastre-se & Participe</div>
+          <div class="qr-text-bottom-line text-success-green">Ganhe Brindes e Prêmios!</div>
+        </div>
+      </div>
+
+      <!-- Floating Controls Overlay -->
+      <div class="tv-controls-panel">
+        <button class="tv-control-btn" id="btnPrev" title="Anterior">
+          <i class="fas fa-backward"></i>
+        </button>
+        <button class="tv-control-btn" id="btnPlayPause" title="Pausar">
+          <i class="fas fa-pause" id="playPauseIcon"></i>
+        </button>
+        <button class="tv-control-btn" id="btnNext" title="Próximo">
+          <i class="fas fa-forward"></i>
+        </button>
+        <div class="vr mx-2 bg-white opacity-25"></div>
+        <button class="tv-control-btn" id="btnAdmin" title="Painel Administrativo" onclick="window.location.href='pages/admin.html'">
+          <i class="fas fa-cog"></i>
+        </button>
+      </div>
+
+    </div>
+    
+  </div>
+
+  <!-- Shared Mock Database -->
+  <script src="js/database.js"></script>
+  <!-- TV Controller Logic -->
+  <script src="js/tv.js"></script>
+</body>
+</html>

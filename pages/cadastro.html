@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risco 360 - Cadastro de Participante</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Custom Core Design System -->
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Cadastro Style -->
+  <link rel="stylesheet" href="../css/cadastro.css">
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Processing screen overlay -->
+  <div class="processing-overlay" id="processingOverlay">
+    <div class="spinner-risk"></div>
+    <h3 class="mb-2 fw-bold">Estamos cadastrando seus dados...</h3>
+    <p class="text-white-50">Aguarde um instante enquanto preparamos sua participação e brindes.</p>
+  </div>
+
+  <div class="cadastro-wrapper">
+    <div class="cadastro-card anim-slide-up" id="cadastroFormContainer">
+      
+      <!-- Top banner logo -->
+      <div class="bg-primary-dark p-4 d-flex justify-content-between align-items-center border-bottom border-light border-opacity-10">
+        <div id="companyLogoContainer">
+          <!-- Logo will load dynamically -->
+          <h4 class="text-white mb-0 fw-bold"><i class="fas fa-shield-alt text-primary-blue me-2"></i>Risco 360</h4>
+        </div>
+        <span class="badge bg-primary-blue px-3 py-2 rounded-pill font-monospace" id="stepCounterBadge">Passo 1 de 6</span>
+      </div>
+
+      <!-- Progress Wizard Nodes -->
+      <div class="p-4 bg-light border-bottom border-light">
+        <div class="wizard-progress">
+          <div class="wizard-progress-bar">
+            <div class="wizard-progress-line" id="wizardProgressLine"></div>
+          </div>
+          
+          <div class="wizard-step-node active" data-step="1">
+            <div class="step-circle">1</div>
+            <div class="step-label d-none d-sm-block">Pessoal</div>
+          </div>
+          <div class="wizard-step-node" data-step="2">
+            <div class="step-circle">2</div>
+            <div class="step-label d-none d-sm-block">Contato</div>
+          </div>
+          <div class="wizard-step-node" data-step="3">
+            <div class="step-circle">3</div>
+            <div class="step-label d-none d-sm-block">Endereço</div>
+          </div>
+          <div class="wizard-step-node" data-step="4">
+            <div class="step-circle">4</div>
+            <div class="step-label d-none d-sm-block">Produtos</div>
+          </div>
+          <div class="wizard-step-node" data-step="5">
+            <div class="step-circle">5</div>
+            <div class="step-label d-none d-sm-block">Serviços</div>
+          </div>
+          <div class="wizard-step-node" data-step="6">
+            <div class="step-circle">6</div>
+            <div class="step-label d-none d-sm-block">Consentir</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wizard Form -->
+      <form id="wizardForm" class="p-4 p-sm-5" novalidate>
+        
+        <!-- STEP 1: Personal Data -->
+        <div class="wizard-step-panel active" data-step="1">
+          <h4 class="fw-bold mb-3 text-primary-dark"><i class="fas fa-user-circle me-2 text-primary-blue"></i>Dados Pessoais</h4>
+          <p class="text-muted mb-4">Insira seus dados pessoais para iniciar a sua participação.</p>
+          
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputNome" placeholder="Nome Completo" required>
+                <label for="inputNome">Nome Completo *</label>
+                <div class="invalid-feedback">Por favor, insira seu nome completo.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputCPF" placeholder="CPF" required>
+                <label for="inputCPF">CPF *</label>
+                <div class="invalid-feedback">Insira um CPF válido.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="date" class="form-control" id="inputNascimento" placeholder="Nascimento" required>
+                <label for="inputNascimento">Data de Nascimento *</label>
+                <div class="invalid-feedback">Por favor, insira sua data de nascimento.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <select class="form-select" id="inputSexo" aria-label="Sexo" required>
+                  <option value="" selected disabled>Selecione...</option>
+                  <option value="Feminino">Feminino</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Prefiro não informar">Prefiro não informar</option>
+                </select>
+                <label for="inputSexo">Sexo *</label>
+                <div class="invalid-feedback">Selecione uma opção.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <select class="form-select" id="inputEstadoCivil" aria-label="Estado Civil" required>
+                  <option value="" selected disabled>Selecione...</option>
+                  <option value="Solteiro(a)">Solteiro(a)</option>
+                  <option value="Casado(a)">Casado(a)</option>
+                  <option value="Divorciado(a)">Divorciado(a)</option>
+                  <option value="Viúvo(a)">Viúvo(a)</option>
+                </select>
+                <label for="inputEstadoCivil">Estado Civil *</label>
+                <div class="invalid-feedback">Selecione uma opção.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputEmpresa" placeholder="Empresa" required>
+                <label for="inputEmpresa">Empresa *</label>
+                <div class="invalid-feedback">Por favor, informe sua empresa.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputCargo" placeholder="Cargo" required>
+                <label for="inputCargo">Cargo *</label>
+                <div class="invalid-feedback">Por favor, informe seu cargo.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Contacts -->
+        <div class="wizard-step-panel" data-step="2">
+          <h4 class="fw-bold mb-3 text-primary-dark"><i class="fas fa-address-book me-2 text-primary-blue"></i>Contato</h4>
+          <p class="text-muted mb-4">Como podemos nos comunicar com você?</p>
+          
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="tel" class="form-control" id="inputTelefone" placeholder="Telefone" required>
+                <label for="inputTelefone">Telefone Comercial *</label>
+                <div class="invalid-feedback">Insira um telefone válido.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="tel" class="form-control" id="inputWhatsapp" placeholder="WhatsApp" required>
+                <label for="inputWhatsapp">WhatsApp *</label>
+                <div class="invalid-feedback">Insira um WhatsApp válido.</div>
+              </div>
+            </div>
+            
+            <div class="col-12">
+              <div class="form-floating">
+                <input type="email" class="form-control" id="inputEmail" placeholder="E-mail" required>
+                <label for="inputEmail">E-mail Corporativo *</label>
+                <div class="invalid-feedback">Insira um e-mail corporativo válido.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputInstagram" placeholder="Instagram">
+                <label for="inputInstagram">Instagram (Opcional)</label>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputLinkedin" placeholder="LinkedIn">
+                <label for="inputLinkedin">LinkedIn (Opcional)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Address -->
+        <div class="wizard-step-panel" data-step="3">
+          <h4 class="fw-bold mb-3 text-primary-dark"><i class="fas fa-map-marked-alt me-2 text-primary-blue"></i>Endereço</h4>
+          <p class="text-muted mb-4">Insira o endereço da sua empresa.</p>
+          
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="input-group">
+                <div class="form-floating flex-grow-1">
+                  <input type="text" class="form-control" id="inputCEP" placeholder="CEP" required>
+                  <label for="inputCEP">CEP *</label>
+                  <div class="invalid-feedback">Por favor, insira o CEP.</div>
+                </div>
+                <button type="button" class="btn btn-outline-primary" id="btnBuscarCEP" title="Buscar CEP"><i class="fas fa-search"></i> Buscar</button>
+              </div>
+            </div>
+            
+            <div class="col-md-6 d-flex align-items-center">
+              <small class="text-muted ms-2" id="cepSearchStatus"></small>
+            </div>
+            
+            <div class="col-md-9">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputLogradouro" placeholder="Logradouro" required>
+                <label for="inputLogradouro">Logradouro *</label>
+                <div class="invalid-feedback">Informe a rua/avenida.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-3">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputNumero" placeholder="Número" required>
+                <label for="inputNumero">Número *</label>
+                <div class="invalid-feedback">Informe o número.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputComplemento" placeholder="Complemento">
+                <label for="inputComplemento">Complemento (Opcional)</label>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputBairro" placeholder="Bairro" required>
+                <label for="inputBairro">Bairro *</label>
+                <div class="invalid-feedback">Informe o bairro.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-8">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputCidade" placeholder="Cidade" required>
+                <label for="inputCidade">Cidade *</label>
+                <div class="invalid-feedback">Informe a cidade.</div>
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="inputEstado" placeholder="Estado" maxlength="2" required>
+                <label for="inputEstado">Estado (UF) *</label>
+                <div class="invalid-feedback">UF requerida.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Products of Interest -->
+        <div class="wizard-step-panel" data-step="4">
+          <h4 class="fw-bold mb-1 text-primary-dark"><i class="fas fa-boxes me-2 text-primary-blue"></i>Produtos de Interesse</h4>
+          <p class="text-muted mb-4">Selecione pelo menos um produto do qual deseja receber mais informações ou testar.</p>
+          
+          <div class="alert alert-danger d-none" id="productValidationError">
+            <i class="fas fa-exclamation-circle me-2"></i>Por favor, selecione pelo menos um produto de interesse.
+          </div>
+
+          <div class="row g-3" id="productsCatalogGrid">
+            <!-- Dynamic products loaded here -->
+            <div class="text-center text-muted p-5">
+              <i class="fas fa-spinner fa-spin fa-2x"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Services of Interest -->
+        <div class="wizard-step-panel" data-step="5">
+          <h4 class="fw-bold mb-1 text-primary-dark"><i class="fas fa-handshake-angle me-2 text-success-green"></i>Serviços de Interesse</h4>
+          <p class="text-muted mb-4">Selecione os serviços que sua empresa precisa atualmente.</p>
+          
+          <div class="alert alert-danger d-none" id="serviceValidationError">
+            <i class="fas fa-exclamation-circle me-2"></i>Por favor, selecione pelo menos um serviço de interesse.
+          </div>
+
+          <div class="row g-3" id="servicesCatalogGrid">
+            <!-- Dynamic services loaded here -->
+            <div class="text-center text-muted p-5">
+              <i class="fas fa-spinner fa-spin fa-2x"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6: Consent & Finalize -->
+        <div class="wizard-step-panel" data-step="6">
+          <h4 class="fw-bold mb-3 text-primary-dark"><i class="fas fa-check-double me-2 text-primary-blue"></i>Termos & Consentimento</h4>
+          <p class="text-muted mb-4">Para concluir seu cadastro, leia e aceite as políticas abaixo.</p>
+          
+          <div class="card-saas p-4 bg-light border-rounded mb-4">
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="checkLGPD" required>
+              <label class="form-check-label fw-bold text-primary-dark" for="checkLGPD">
+                Consentimento Geral de LGPD *
+              </label>
+              <div class="invalid-feedback">Você precisa aceitar os termos de LGPD para prosseguir.</div>
+              <p class="small text-muted mt-1">Autorizo o processamento dos meus dados pessoais fornecidos neste formulário para fins de participação no Risco 360 e sorteios de brindes, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/18).</p>
+            </div>
+
+            <hr class="my-3 opacity-25">
+
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="checkNovidades" checked>
+              <label class="form-check-label fw-bold text-primary-dark" for="checkNovidades">
+                Aceito receber novidades e informativos
+              </label>
+              <p class="small text-muted mt-1">Gostaria de receber atualizações regulares sobre inteligência de riscos e segurança digital da Risco 360.</p>
+            </div>
+
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="checkConsentWhatsapp" checked>
+              <label class="form-check-label fw-bold text-primary-dark" for="checkConsentWhatsapp">
+                Autorizo contato via WhatsApp
+              </label>
+              <p class="small text-muted mt-1">Aceito receber mensagens com propostas personalizadas e conteúdos rápidos em meu WhatsApp cadastrado.</p>
+            </div>
+
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="checkConsentEmail" checked>
+              <label class="form-check-label fw-bold text-primary-dark" for="checkConsentEmail">
+                Autorizo contato via E-mail
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buttons navigation container -->
+        <div class="d-flex justify-content-between border-top border-light pt-4 mt-4">
+          <button type="button" class="btn btn-light px-4 py-2 border text-muted" id="btnPrevStep" disabled>
+            <i class="fas fa-chevron-left me-2"></i>Voltar
+          </button>
+          <button type="button" class="btn btn-primary px-4 py-2" id="btnNextStep">
+            Avançar<i class="fas fa-chevron-right ms-2"></i>
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- THANK YOU SCREEN (Initially hidden) -->
+    <div class="cadastro-card anim-scale-up d-none" id="thankYouContainer">
+      <div class="bg-primary-dark text-white p-5 text-center position-relative">
+        <div class="mb-4">
+          <i class="fas fa-circle-check text-success-green fa-5x"></i>
+        </div>
+        <h2 class="fw-bold mb-2">Obrigado pelo seu cadastro!</h2>
+        <p class="fs-5 text-white-50">Você já está concorrendo aos nossos brindes e prêmios do estande.</p>
+      </div>
+
+      <div class="p-4 p-sm-5">
+        <!-- Status draw indicator -->
+        <div id="thankYouStatusAlert" class="alert alert-info py-3 mb-4">
+          <i class="fas fa-info-circle me-2"></i>Carregando resultado...
+        </div>
+
+        <h5 class="fw-bold mb-3 text-primary-dark"><i class="fas fa-tv text-primary-blue me-2"></i>Sua Playlist Personalizada</h5>
+        <p class="text-muted small mb-3">Baseado nos produtos de interesse selecionados por você, preparamos esta playlist de conteúdos relevantes:</p>
+        
+        <!-- Thank you Custom Playlist slider -->
+        <div class="thankyou-playlist-container mb-4">
+          <div id="thankYouCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner" id="thankYouCarouselInner">
+              <!-- Slides loaded via JS based on selected products -->
+              <div class="carousel-item active">
+                <div class="bg-dark text-white py-5 text-center">
+                  <p>Montando sua playlist...</p>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#thankYouCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#thankYouCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Próximo</span>
+            </button>
+          </div>
+        </div>
+
+        <h5 class="fw-bold mb-3 text-primary-dark"><i class="fab fa-whatsapp text-success-green me-2"></i>Grupos de WhatsApp Exclusivos</h5>
+        <p class="text-muted small mb-3">Participe dos nossos canais rápidos com especialistas nos temas que você selecionou:</p>
+        
+        <div class="row g-3" id="thankYouWhatsappGroups">
+          <!-- Groups listed dynamically here -->
+          <div class="col-12 text-center py-3 text-muted">
+            Sem grupos vinculados.
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <button type="button" class="btn btn-outline-primary px-4 py-2" onclick="window.location.reload()">
+            <i class="fas fa-rotate-left me-2"></i>Novo Cadastro
+          </button>
+          <button type="button" class="btn btn-primary px-4 py-2 ms-3" onclick="window.location.href='../index.html'">
+            <i class="fas fa-tv me-2"></i>Voltar para TV
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner Modal -->
+  <div class="modal fade" id="winnerModal" tabindex="-1" aria-labelledby="winnerModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content winner-modal-content">
+        <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+        
+        <div class="py-3">
+          <div class="fs-1 text-warning mb-2"><i class="fas fa-crown"></i></div>
+          <h2 class="fw-extrabold text-warning uppercase">PARABÉNS!</h2>
+          <h5 class="text-white-50 mb-4">Você foi contemplado com um prêmio imediato!</h5>
+          
+          <div class="winner-prize-img" id="winnerPrizeImgContainer">
+            <!-- Dynamic prize SVG/Icon -->
+            <i class="fas fa-gift text-warning fa-3x"></i>
+          </div>
+
+          <h3 class="fw-bold text-white mb-2" id="winnerPrizeName">Copo Térmico Risco 360</h3>
+          <p class="text-white-50 px-4 mb-4" id="winnerPrizeDesc">Retire seu copo térmico personalizado em nosso balcão de atendimento apresentando seu documento.</p>
+          
+          <div class="alert alert-warning bg-opacity-10 border-warning text-warning rounded-pill py-2 inline-block">
+            <i class="fas fa-hand-holding-heart me-2"></i>Retire no estande principal!
+          </div>
+
+          <button type="button" class="btn btn-warning w-100 py-3 mt-4 rounded-pill fw-bold text-dark fs-5" data-bs-dismiss="modal">
+            Garantir Meu Prêmio!
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JavaScript Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared Local Database -->
+  <script src="../js/database.js"></script>
+  <!-- Registration Wizard Logic -->
+  <script src="../js/cadastro.js"></script>
+</body>
+</html>
